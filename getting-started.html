@@ -19,7 +19,7 @@
         <h2>Prerequisites</h2>
         <ul class="doc-list">
             <li><strong>Windows 10 or 11 (64-bit).</strong> Synapse is Windows-only and does not run on Mac or Linux.</li>
-            <li><strong>An internet connection.</strong> The bootstrapper downloads the latest files each time a new version is released.</li>
+            <li><strong>An internet connection.</strong> Synapse needs it to log you in.</li>
             <li><strong>A dedicated folder.</strong> Synapse installs into the folder you run it from, so give it its own empty folder (for example <code>C:\Synapse</code>) rather than running it straight from your Downloads.</li>
             <li><strong>No .NET install needed.</strong> The bootstrapper is a single self-contained <code>.exe</code>, so there is nothing else to install first.</li>
         </ul>
@@ -27,7 +27,7 @@
         <h2 id="install">Installation</h2>
 
         <h3>1. Download the bootstrapper</h3>
-        <p>Head to the <a href="index.html">home page</a> and click <strong>Download</strong>. This gives you a single file, <code>Synapse Bootstrapper.exe</code>.</p>
+        <p>Head to the <a href="index.html">home page</a> and click <strong>Download</strong>. This gives you a single file, <code>Synapse.Bootstrapper.exe</code> (about 480 MB). Everything Synapse needs is inside it.</p>
 
         <h3>2. Put it in its own folder</h3>
         <p>Create a folder where you want Synapse to live (such as <code>C:\Synapse</code>) and move the downloaded <code>.exe</code> into it. When you run the bootstrapper it creates several sub-folders next to itself, so keeping it in a dedicated folder keeps everything tidy.</p>
@@ -37,25 +37,26 @@
         </figure>
 
         <h3>3. Run it and confirm the install</h3>
-        <p>Double-click <code>Synapse Bootstrapper.exe</code>. The first time you run it, Synapse detects it hasn't been set up yet and asks to install into the current folder. Click <strong>Yes</strong> to continue.</p>
+        <p>Double-click <code>Synapse.Bootstrapper.exe</code>. The first time you run it, Synapse detects it hasn't been set up yet and asks to install into the current folder. Click <strong>Yes</strong> to continue.</p>
         <p class="doc-note">If Windows shows a <em>&ldquo;Windows protected your PC&rdquo;</em> prompt, click <strong>More info</strong> then <strong>Run anyway</strong>. You may not see it at all.</p>
         <figure class="doc-figure">
             <img src="images/gs-install-prompt.png" alt="Synapse X Installation prompt with Yes and No buttons" />
             <figcaption>The first-run install prompt. Click &ldquo;Yes&rdquo; to set up.</figcaption>
         </figure>
 
-        <h3>4. Let it download and launch</h3>
-        <p>The bootstrapper creates its folders, downloads the latest files, and shows a progress bar as it works. When it reaches 100% it launches Synapse automatically, with no extra clicks needed.</p>
+        <h3>4. Let it install and log in</h3>
+        <p>The bootstrapper creates its folders, installs the files, and shows a progress bar as it works. When it reaches 100% it launches Synapse automatically. Log in to your account in the window that opens.</p>
         <figure class="doc-figure">
             <img src="images/gs-downloading.png" alt="Bootstrapper progress bar downloading files" />
-            <figcaption>The bootstrapper downloading the latest version before launch.</figcaption>
+            <figcaption>The bootstrapper installing Synapse before launch.</figcaption>
         </figure>
 
         <h2>Everyday use &amp; updates</h2>
-        <p>After the first install, just run <code>Synapse Bootstrapper.exe</code> whenever you want to open Synapse. On each launch it checks for a new version:</p>
+        <p>After the first install, just run <code>Synapse.Bootstrapper.exe</code> whenever you want to open Synapse. On each launch it checks the installed files:</p>
         <ul class="doc-list">
-            <li><strong>Up to date?</strong> It launches Synapse straight away.</li>
-            <li><strong>New version available?</strong> It downloads the update automatically, then launches. You never have to reinstall by hand.</li>
+            <li><strong>Everything in place?</strong> It launches Synapse straight away.</li>
+            <li><strong>Something missing or damaged?</strong> It repairs it, then launches.</li>
+            <li><strong>New version on this site?</strong> Close Synapse, download the bootstrapper again and replace the old one in your Synapse folder. Your scripts and settings stay.</li>
         </ul>
         <p>Tip: right-click the bootstrapper and choose <em>Send to &rarr; Desktop (create shortcut)</em> so it's one click to open from then on.</p>
 
