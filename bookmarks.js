@@ -41,11 +41,13 @@ showIncoming();
 
 fetch('bookmarks.json').then((r) => r.json()).then((list) => {
   for (const s of list) {
-    const card = document.createElement('article'), title = document.createElement('h3'), about = document.createElement('p'), by = document.createElement('small'), add = document.createElement('a');
+    const card = document.createElement('article'), head = document.createElement('header'), title = document.createElement('h3'), about = document.createElement('p'), by = document.createElement('small'), add = document.createElement('a');
     title.textContent = s.name; about.textContent = s.about; by.textContent = `By ${s.by}`;
-    add.className = 'button primary'; add.textContent = 'Add'; add.href = appLink(s.name, s.url); add.setAttribute('aria-label', `Add ${s.name} to Synapse`);
+    card.className = 'box'; title.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true"><use href="images/icons.svg#bookmark"/></svg>');
+    add.className = 'do'; add.textContent = 'Add'; add.href = appLink(s.name, s.url); add.setAttribute('aria-label', `Add ${s.name} to Synapse`);
     add.addEventListener('click', clicked);
-    card.append(title, about, by, add);
+    head.append(title, add);
+    card.append(head, about, by);
     $('scripts').append(card);
   }
 }).catch(() => { $('scripts').textContent = "The list couldn't be loaded. Reload the page to try again."; });
@@ -68,7 +70,7 @@ $('maker').addEventListener('input', make);
 $('maker').addEventListener('submit', (e) => { e.preventDefault(); make(); });
 $('tryIt').addEventListener('click', clicked);
 for (const [id, link] of [['copyWeb', webLink], ['copyApp', appLink]]) $(id).addEventListener('click', async () => {
-  const b = $(id), text = b.textContent;
-  try { await navigator.clipboard.writeText(link(made.name, made.url)); b.textContent = 'Copied'; } catch { prompt('Copy this link:', link(made.name, made.url)); }
-  setTimeout(() => { b.textContent = text; }, 1500);
+  const b = $(id), text = b.lastChild.data;
+  try { await navigator.clipboard.writeText(link(made.name, made.url)); b.lastChild.data = 'Copied'; } catch { prompt('Copy this link:', link(made.name, made.url)); }
+  setTimeout(() => { b.lastChild.data = text; }, 1500);
 });
