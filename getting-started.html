@@ -51,13 +51,23 @@
             <figcaption>The bootstrapper installing Synapse before launch.</figcaption>
         </figure>
 
+        <h2 id="connect">Connecting to a game</h2>
+        <p>Synapse needs an executor on your PC to run scripts in a game. It doesn't include one.</p>
+        <ul class="doc-list">
+            <li><strong>Executor found?</strong> Synapse asks to add <code>Port Bridge.lua</code> to its autoexec folder. Click <strong>Yes</strong>, and every game you join connects to Synapse by itself.</li>
+            <li><strong>Old bridge script?</strong> Delete any copy in your executor's own script list. Synapse keeps the one in autoexec up to date.</li>
+            <li><strong>In-game menu:</strong> press <strong>Insert</strong> or <strong>Delete</strong> while Roblox is in front. You can change the key in the menu's Options.</li>
+        </ul>
+
         <h2>Everyday use &amp; updates</h2>
         <p>After the first install, just run <code>Synapse.Bootstrapper.exe</code> whenever you want to open Synapse. On each launch it checks the installed files:</p>
         <ul class="doc-list">
             <li><strong>Everything in place?</strong> It launches Synapse straight away.</li>
             <li><strong>Something missing or damaged?</strong> It repairs it, then launches.</li>
-            <li><strong>New version on this site?</strong> Close Synapse, download the bootstrapper again and replace the old one in your Synapse folder. Your scripts and settings stay.</li>
+            <li><strong>New version out?</strong> It installs it, then launches. Your scripts and settings stay.</li>
         </ul>
+        <p>If an update comes out while Synapse is open, Synapse downloads it by itself and shows a notification in the bottom right. Restart Synapse to finish the update.</p>
+        <p class="doc-note">Did you download the bootstrapper before December 30, 2026? Close Synapse, <a href="index.html">download it again</a> and replace the old one in your Synapse folder.</p>
         <p>Tip: right-click the bootstrapper and choose <em>Send to &rarr; Desktop (create shortcut)</em> so it's one click to open from then on.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
