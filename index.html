@@ -1,52 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="styles.css" />
-    <title>Chilly's Interfaces</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Synapse - Chilly's Interfaces</title>
+<meta name="description" content="Write, keep and run your scripts in one window." />
+<link rel="icon" href="images/favicon.png" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+<script>
+  // Windows can ask websites not to animate. Then the page is calm, with a button to turn the animations on.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let motion = null; try { motion = localStorage.motion; } catch { /* not allowed */ }
+  document.documentElement.classList.add('js', (motion ? motion === 'off' : calm) ? 'still' : 'moving');
+</script>
 </head>
-<body>
-    <section class="hero">
-        <h1 class="fade-in">Chilly's Interfaces</h1>
-        <p class="fade-in fade-in-delay-1">Clean, modern interfaces to suit your needs.</p>
-        <div class="hero-buttons">
-            <button class="modern-button fade-in fade-in-delay-2" onclick="window.location.href='https://github.com/dimsumaddiction/chillyuis.github.io/releases/latest/download/Synapse.Bootstrapper.exe'">Download Bootstrapper</button>
-            <button class="modern-button fade-in fade-in-delay-3" onclick="window.location.href='https://discord.gg/ecuZyF854x'">Discord</button>
-            <button class="modern-button fade-in fade-in-delay-4" onclick="window.location.href='plugins.html'">Browse Plugins</button>
-            <button class="modern-button fade-in fade-in-delay-4" onclick="window.location.href='help.html'">Help</button>
-        </div>
-    </section>
+<body class="home">
+<header class="nav"><a href="index.html" aria-label="Synapse home"><img src="images/synapse.png" alt="" width="800" height="167" /></a><span class="grow"></span><a href="index.html#interfaces" class="wide">Interfaces</a><a href="bookmarks.html">Bookmarks</a><a href="plugins.html" class="wide">Plugins</a><a href="help.html">Help</a><a class="get" href="https://github.com/dimsumaddiction/chillyuis.github.io/releases/latest/download/Synapse.Bootstrapper.exe">Download</a></header>
+<main>
+<section class="stage" id="stage" aria-label="Synapse">
+  <div class="pin">
+    <div class="hero" id="hero">
+      <div class="mark" id="mark" role="img" aria-label="Synapse"><div class="squares" id="squares" aria-hidden="true"></div><img src="images/synapse-white.png" alt="" width="800" height="167" /></div>
+      <h1>Your scripts, one window.</h1>
+      <div class="buttons"><a class="button primary" data-download href="https://github.com/dimsumaddiction/chillyuis.github.io/releases/latest/download/Synapse.Bootstrapper.exe">Download for Windows</a><a class="button" href="#play" data-play>Try it here</a></div>
+      <button class="motion" id="motion" hidden></button>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step"><h2>An editor that keeps up.</h2><p>Tabs, colours and autocomplete. Your files are on the right, one click away.</p></div>
+      <div class="step"><h2>Add a script with one link.</h2><p>Click a bookmark link and Synapse asks if you want to keep it. <a href="bookmarks.html">Make a link of your own</a></p></div>
+      <div class="step"><h2>Ask about the code you're in.</h2><p>SynapseAI reads your open script. Use your own key from OpenAI, Claude, Gemini and more.</p></div>
+    </div>
+    <div class="playhead" id="playhead"><h2>Your turn. Click anything.</h2></div>
+    <div class="window" id="window" inert>
+      <div class="titlebar"><img src="images/synapse.png" alt="Synapse" width="800" height="167" /><div class="titleicons"><button data-toggle="console" title="Console"><svg><use href="images/icons.svg#console"/></svg></button><button data-toggle="theme" title="Next theme"><svg><use href="images/icons.svg#brush"/></svg></button></div><div class="wincontrols" aria-hidden="true"><i class="min"></i><i class="max"></i><svg><use href="images/icons.svg#close"/></svg></div></div>
+      <aside class="ai" id="ai">
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="pickbox"><button id="providerButton" aria-expanded="false"><span id="provider">OpenAI</span><svg><use href="images/icons.svg#down"/></svg></button><div class="picklist" id="providers" hidden></div></div>
+        <form id="ask"><input id="askText" placeholder="Send message..." aria-label="Message for SynapseAI" autocomplete="off" /></form>
+      </aside>
+      <div class="editor">
+        <div class="tabs" id="tabs"></div>
+        <div class="code"><pre class="gutter" id="gutter" aria-hidden="true"></pre><div class="codebox"><pre id="paint" aria-hidden="true"></pre><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Script"></textarea></div></div>
+        <div class="console" id="console" hidden></div>
+        <div class="bottombar"><span class="linked"><svg><use href="images/icons.svg#plug"/></svg></span><span class="grow"></span><button data-do="execute"><svg><use href="images/icons.svg#play"/></svg>Execute</button><button data-do="clear"><svg><use href="images/icons.svg#eraser"/></svg>Clear</button><button data-do="save"><svg><use href="images/icons.svg#save"/></svg>Save</button></div>
+      </div>
+      <aside class="side">
+        <label class="find"><svg><use href="images/icons.svg#search"/></svg><input id="find" aria-label="Search files" autocomplete="off" /></label>
+        <div class="tree" id="tree"></div>
+      </aside>
+      <div class="ask-dialog" id="askDialog" hidden><h3>Add bookmark</h3><p>Do you want to add <b id="askName"></b> to your bookmarks?</p><div><button data-answer="yes">Yes</button><button data-answer="no">No</button></div></div>
+    </div>
+  </div>
+</section>
 
-    <section class="features">
-        <h2>What's in Synapse</h2>
-        <div class="features-grid">
-            <div class="feature-item"><h3>Script editor</h3><p>Tabs, autocomplete, bookmarks and your GitHub Gists in one window.</p></div>
-            <div class="feature-item"><h3>In-game menu</h3><p>Run scripts, look through the Explorer and read the console without leaving the game.</p></div>
-            <div class="feature-item"><h3>Connects by itself</h3><p>Finds the executor on your PC and offers to add the bridge script. You need your own executor.</p></div>
-            <div class="feature-item"><h3>Health check</h3><p>Warns you in the game when something could start to lag your PC.</p></div>
-            <div class="feature-item"><h3>Updates itself</h3><p>New versions install while Synapse is open. Your scripts and settings stay.</p></div>
-        </div>
-        <div class="screenshots">
-            <figure class="doc-figure"><img src="images/app-editor.png" alt="The Synapse script editor" width="1326" height="600" loading="lazy" /><figcaption>The editor</figcaption></figure>
-        </div>
-    </section>
+<section class="ingame" id="ingame" data-scene>
+  <div class="pin">
+    <div class="copy"><h2>Press Insert. It's in your game.</h2><p>Run scripts, look through the Explorer and read the console without leaving Roblox. Synapse finds the executor on your PC and connects by itself. You need your own executor.</p><button class="button" id="insert"><kbd>Insert</kbd> Show or hide the menu</button></div>
+    <div class="game">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="imgui" id="imgui"><div class="imtabs" id="imtabs" role="tablist"></div><div class="imbody" id="imbody"></div></div>
+    </div>
+  </div>
+</section>
 
-    <section class="features" id="changelog">
-        <h2>What's new</h2>
-        <div class="changelog">
-            <h3>1.0.9</h3>
-            <ul class="doc-list">
-                <li>A health check that warns you in the game about lag and connection problems.</li>
-                <li>Pro: save whole projects online, get pre-release builds, and a checkmark next to your name.</li>
-                <li>Turning plugins off now works.</li>
-                <li>The launcher tells you when it can't check for updates.</li>
-            </ul>
-            <h3>1.0.8</h3>
-            <ul class="doc-list"><li>A new launcher that gets its updates from our current address.</li></ul>
-            <h3>1.0.7</h3>
-            <ul class="doc-list"><li>Fixed lag and lost connections in game, which could even crash the PC.</li></ul>
-        </div>
-    </section>
+<section class="faces" id="interfaces">
+  <h2 data-reveal>More interfaces are coming.</h2>
+  <p class="lead" data-reveal>Synapse is the first one. The next ones show up here.</p>
+  <div class="facerow" id="faces"></div>
+</section>
+
+<section class="news" id="changelog">
+  <h2 data-reveal>What's new in <span id="version">Synapse</span></h2>
+  <ul id="notes" data-reveal><li>Gists are saved to GitHub while you edit them.</li></ul>
+  <p class="quiet" data-reveal>Updates install while Synapse is open. Your scripts and settings stay.</p>
+</section>
+
+<section class="end" data-scene>
+  <div class="mark small" role="img" aria-label="Synapse"><div class="squares" id="squares2" aria-hidden="true"></div><img src="images/synapse-white.png" alt="" width="800" height="167" /></div>
+  <h2>Get Synapse</h2>
+  <p class="quiet">Windows 10 or 11, 64-bit. About 480 MB.</p>
+  <div class="buttons"><a class="button primary" data-download href="https://github.com/dimsumaddiction/chillyuis.github.io/releases/latest/download/Synapse.Bootstrapper.exe">Download for Windows</a><a class="button" href="getting-started.html">How to install</a></div>
+</section>
+</main>
+<footer class="foot"><span>Chilly's Interfaces</span><a href="bookmarks.html">Bookmarks</a><a href="plugins.html">Plugins</a><a href="help.html">Help</a><a href="https://synsupport.pages.dev">Support site</a><a href="https://discord.gg/ecuZyF854x">Discord</a></footer>
+<script src="home.js"></script>
 </body>
 </html>

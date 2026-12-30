@@ -3,37 +3,23 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
     <link rel="stylesheet" href="styles.css" />
     <title>Help - Chilly's Interfaces</title>
 </head>
 <body>
-    <section class="help">
-        <h1 class="fade-in">Help</h1>
-        <p class="fade-in fade-in-delay-1">Everything you need to get started with Chilly's Interfaces.</p>
-
-        <div class="features-grid fade-in fade-in-delay-2">
-            <a class="feature-item" href="getting-started.html">
-                <h3>Getting Started</h3>
-                <p>Prerequisites and a step-by-step guide to installing and running Synapse.</p>
-            </a>
-            <a class="feature-item" href="getting-started.html#install">
-                <h3>Installation</h3>
-                <p>How the bootstrapper installs and keeps itself up to date.</p>
-            </a>
-            <a class="feature-item" href="getting-started.html#troubleshooting">
-                <h3>Troubleshooting</h3>
-                <p>Fixes for download failures, antivirus blocks and common errors.</p>
-            </a>
-            <a class="feature-item" href="https://discord.gg/ecuZyF854x">
-                <h3>Need More Help?</h3>
-                <p>Join our Discord and ask in the support channel.</p>
-            </a>
-        </div>
-
-        <div class="hero-buttons fade-in fade-in-delay-3">
-            <button class="modern-button" onclick="window.location.href='index.html'">Back to Home</button>
-            <button class="modern-button" onclick="window.location.href='https://discord.gg/ecuZyF854x'">Discord</button>
-        </div>
-    </section>
+<header class="nav plain"><a href="index.html" aria-label="Synapse home"><img src="images/synapse.png" alt="" width="800" height="167" /></a><span class="grow"></span><a href="index.html#interfaces" class="wide">Interfaces</a><a href="bookmarks.html">Bookmarks</a><a href="plugins.html" class="wide">Plugins</a><a href="help.html" aria-current="page">Help</a><a class="get" href="https://github.com/dimsumaddiction/chillyuis.github.io/releases/latest/download/Synapse.Bootstrapper.exe">Download</a></header>
+<main class="page">
+    <header class="pagehead"><h1>Help</h1><p>Install Synapse, connect it to a game, or fix a problem.</p></header>
+    <div class="cards">
+        <a class="card" href="getting-started.html"><h3>Getting started</h3><p>What you need, and how to install Synapse step by step.</p></a>
+        <a class="card" href="getting-started.html#connect"><h3>Connecting to a game</h3><p>How Synapse finds your executor.</p></a>
+        <a class="card" href="getting-started.html#troubleshooting"><h3>Troubleshooting</h3><p>Failed downloads, antivirus blocks and common errors.</p></a>
+        <a class="card" href="https://discord.gg/ecuZyF854x"><h3>Ask us</h3><p>Join our Discord and ask in the support channel.</p></a>
+    </div>
+</main>
+<footer class="foot"><span>Chilly's Interfaces</span><a href="bookmarks.html">Bookmarks</a><a href="plugins.html">Plugins</a><a href="help.html">Help</a><a href="https://synsupport.pages.dev">Support site</a><a href="https://discord.gg/ecuZyF854x">Discord</a></footer>
 </body>
 </html>

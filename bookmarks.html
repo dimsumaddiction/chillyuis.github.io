@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bookmarks - Chilly's Interfaces</title>
+<meta name="description" content="Add scripts to Synapse with one click, or make a link for your own." />
+<link rel="icon" href="images/favicon.png" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="nav plain"><a href="index.html" aria-label="Synapse home"><img src="images/synapse.png" alt="" width="800" height="167" /></a><span class="grow"></span><a href="index.html#interfaces" class="wide">Interfaces</a><a href="bookmarks.html" aria-current="page">Bookmarks</a><a href="plugins.html" class="wide">Plugins</a><a href="help.html">Help</a><a class="get" href="https://github.com/dimsumaddiction/chillyuis.github.io/releases/latest/download/Synapse.Bootstrapper.exe">Download</a></header>
+<main class="page">
+  <section class="incoming" id="incoming" hidden>
+    <svg class="big"><use href="images/icons.svg#bookmark"/></svg>
+    <h1>Add <span id="inName"></span> to Synapse?</h1>
+    <p>This script comes from <b id="inHost"></b>. Only add it if you trust the person who sent you the link.</p>
+    <code id="inUrl"></code>
+    <div class="buttons"><a class="button primary" id="inAdd">Add to Synapse</a><a class="button" id="inRead" target="_blank" rel="noopener noreferrer">Read the script first</a></div>
+  </section>
+  <header class="pagehead" id="pagehead"><h1>Bookmarks</h1><p>Click Add, and the script is in your Synapse sidebar. It always loads the newest version from its link.</p></header>
+  <p class="hint" id="hint" role="status" hidden>Synapse should be asking you now. Nothing happened? <a href="getting-started.html">Install Synapse</a> and open it once, then try again.</p>
+  <div class="cards" id="scripts"></div>
+  <section class="maker">
+    <h2>Make a link for your own script</h2>
+    <p>Put your script on GitHub Gist, Pastebin or any other site, and paste its link.</p>
+    <form id="maker">
+      <label>Name<input id="name" maxlength="60" placeholder="My script" autocomplete="off" /></label>
+      <label>Link to the script<input id="url" type="url" placeholder="https://gist.github.com/..." autocomplete="off" /></label>
+      <p class="problem" id="problem" role="alert"></p>
+    </form>
+    <div class="result" id="result" hidden>
+      <div class="sidepreview" aria-hidden="true"><div><svg><use href="images/icons.svg#bookmark"/></svg>Bookmarks</div><span id="previewName"></span></div>
+      <div class="buttons"><button class="button primary" id="copyWeb">Copy link to share</button><button class="button" id="copyApp">Copy synx:// link</button><a class="button" id="tryIt">Try it</a></div>
+      <p class="quiet">Use the first one on Discord. Discord doesn't make synx:// links clickable.</p>
+    </div>
+  </section>
+</main>
+<footer class="foot"><span>Chilly's Interfaces</span><a href="bookmarks.html">Bookmarks</a><a href="plugins.html">Plugins</a><a href="help.html">Help</a><a href="https://synsupport.pages.dev">Support site</a><a href="https://discord.gg/ecuZyF854x">Discord</a></footer>
+<script src="bookmarks.js"></script>
+</body>
+</html>
