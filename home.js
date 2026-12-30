@@ -91,6 +91,15 @@ function film(p) {
   play(TEXT.map(([s, f], n) => p > s - .1 && p < f && ['editor', 'bookmark', 'ai'][n]).find(Boolean));
 }
 
+// ---- The in-game menu: real pictures too. Name, left and width of each tab ----
+const TABS = [['Options', 26, 62], ['Synapse X', 91, 88], ['Console', 185, 82], ['Explorer', 272, 84], ['Scripts', 360, 76]];
+const menu = (name) => { $('menupic').src = `media/menu-${name.toLowerCase().replace(' ', '-')}.webp`; $('menupic').alt = `The in-game menu, ${name} tab`; all('#menutabs button').forEach((b) => b.setAttribute('aria-pressed', b.title === name)); };
+$('menutabs').append(...TABS.map(([name, x, w]) => { const b = make('button'); b.title = name; b.setAttribute('aria-label', name); b.style.cssText = `left:${x / 7.52}%;width:${w / 7.52}%`; b.onclick = () => menu(name); b.onpointerenter = () => { new Image().src = `media/menu-${name.toLowerCase().replace(' ', '-')}.webp`; }; return b; }));
+menu('Explorer');
+const flip = () => { const off = $('menu').classList.toggle('off'); $('menu').inert = off; $('insert').setAttribute('aria-pressed', !off); };
+$('insert').onclick = flip;
+addEventListener('keydown', (e) => { if (e.key !== 'Insert') return; const r = $('ingame').getBoundingClientRect(); if (r.top < innerHeight / 2 && r.bottom > innerHeight / 2) flip(); });
+
 // ---- Interfaces, and the newest version's changes ----
 $('faces').append(...INTERFACES.map((f) => { const a = make('a', f.image ? 'face' : 'face soon'); a.href = f.link; a.dataset.reveal = ''; const pic = make('div', 'pic'); if (f.image) { const i = make('img'); i.src = f.image; i.alt = ''; i.loading = 'lazy'; pic.append(i); } else squares(pic).forEach(({ s, turn }) => { s.style.transform = `rotate(${turn}deg)`; }); a.append(pic, make('h3', '', f.name), make('p', '', f.about), make('small', '', f.state)); return a; }));
 fetch('https://raw.githubusercontent.com/dimsumaddiction/SynapseV3-dist/main/app.json').then((r) => r.json()).then(({ version, notes }) => { const lines = String(notes ?? '').split('\n').map((l) => l.replace(/^\s*[-*]\s*/, '').trim()).filter(Boolean); if (!lines.length) return; $('version').textContent = version; $('notes').replaceChildren(...lines.map((l) => make('li', '', l))); }).catch(() => { /* the text in the page stays */ });
@@ -104,7 +113,7 @@ function draw() {
   const vh = innerHeight, size = innerWidth + 'x' + vh, p = still ? 6.2 : clamp(-$('stage').getBoundingClientRect().top / vh, 0, END);
   if (p !== lastP || size !== lastSize) { film(p); lastP = p; lastSize = size; }
   for (const s of scenes) { const r = s.getBoundingClientRect(); s.style.setProperty('--p', still ? 1 : clamp((vh - r.top) / Math.min(vh, r.height)).toFixed(4)); }
-  const end = clamp(1 - parseFloat(scenes[0].style.getPropertyValue('--p')));
+  const end = clamp(1 - parseFloat(scenes.at(-1).style.getPropertyValue('--p')));
   spread(small, ease(end), innerWidth * .45, innerHeight * .4);
   document.querySelector('.nav').classList.toggle('solid', scrollY > 20);
 }
