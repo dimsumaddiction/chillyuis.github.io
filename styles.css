@@ -33,7 +33,6 @@ kbd { font: 500 .8rem var(--mono); background: #101016; padding: 2px 8px; border
 .hero h1 { font-size: clamp(2rem, 4.6vw, 3.5rem); margin: 0 0 3vh; }
 .hero .buttons { justify-content: center; } .hero a { pointer-events: auto; }
 .logo { width: min(400px, 36vh, 84vw); height: auto; margin: -3.5vh 0 -2.2vh; }
-.pic > i { position: absolute; width: 7.25%; aspect-ratio: 1; will-change: transform; }
 .window { position: absolute; left: 0; top: 0; width: 1100px; height: 640px; transform-origin: 0 0; will-change: transform; background: #1a1b26; border-radius: 9px; box-shadow: 0 0 0 1px #2c2d3c, 0 40px 110px rgb(0 0 0 / .65); overflow: hidden; }
 .window img, .window video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .window video { opacity: 0; transition: opacity .35s; } .window video.on { opacity: 1; }
 #spots button { position: absolute; border-radius: 6px; } #spots button:hover { background: rgb(255 255 255 / .12); }
@@ -50,7 +49,7 @@ kbd { font: 500 .8rem var(--mono); background: #101016; padding: 2px 8px; border
 .faces, .news { max-width: 1120px; margin: 0 auto; padding: 150px 24px 0; } .faces .lead { font-size: 1.2rem; margin: 14px 0 40px; }
 .facerow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
 .face { display: block; background: var(--panel); border-radius: 8px; overflow: hidden; color: inherit; text-decoration: none; padding-bottom: 24px; border: 1px solid var(--line); } .face:hover { background: #20202d; } .face h3 { font-size: 1.4rem; margin: 22px 24px 4px; } .face p { color: var(--soft); margin: 0 24px 12px; } .face small { margin: 0 24px; color: var(--accent); font-size: .9rem; }
-.pic { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0c0c11; } .pic img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; } .soon .pic > i { width: 58px; margin: 14% 0 0 40%; transition: translate .5s; } .soon:hover .pic > i:nth-child(odd) { translate: 22px -14px; } .soon:hover .pic > i:nth-child(even) { translate: -22px 14px; }
+.pic { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0c0c11; } .pic img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; } .soon canvas { display: block; height: 100%; aspect-ratio: 1; margin: auto; }
 .news ul { list-style: none; padding: 0; margin: 34px 0 24px; } .news li { font-size: clamp(1.1rem, 2.2vw, 1.5rem); padding: 18px 0; border-top: 1px solid var(--line); }
 .end { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; overflow: hidden; padding: 60px 20px; } .end h2 { margin-top: 40px; } .end .buttons { justify-content: center; margin-top: 10px; }
 .js [data-reveal] { opacity: 0; transform: translateY(36px); transition: opacity .8s, transform .8s cubic-bezier(.2, .7, .2, 1); } .js [data-reveal].in { opacity: 1; transform: none; }

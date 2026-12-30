@@ -12,20 +12,20 @@ const INTERFACES = [
   { name: 'Next interface', about: 'Follow along on Discord to see it first.', state: 'Coming soon', link: 'https://discord.gg/ecuZyF854x' },
 ];
 
-// ---- The squares behind the S: x, y, turn, colour ----
-const SQUARES = [[75, 40, 25, '#6b3'], [102, 52, 18, '#6b7'], [48, 60, -14, '#c72'], [40, 108, 4, '#c35'], [100, 108, -12, '#428'],
-  [70, 128, 38, '#b17'], [96, 128, 10, '#628'], [44, 96, 25, '#d32'], [103, 82, 22, '#48a']];
-const squares = (host) => SQUARES.map(([x, y, turn, color]) => { const s = make('i'); s.style.cssText = `left:${(x - 29) / 8}%;top:${(y - 29) / 1.67}%;background:${color}`; host.append(s); return { s, turn }; });
-
 // ---- The logo video as 60 pictures in one file (10 in a row), so scrolling can play it backwards ----
 const LAST = 59, reel = new Image(), logos = [$('logo'), $('logo2')], want = [LAST, 0];
 let built = still ? LAST : 0;   // how far it has put itself together since the page opened
-function logo(n, frame) {
-  want[n] = frame;
-  const c = logos[n], f = Math.round(n ? frame : Math.min(frame, built));
+function paint(c, f) {
   if (!reel.complete || !reel.naturalWidth || c.dataset.frame === String(f)) return;
   c.dataset.frame = f;
   const g = c.getContext('2d'); g.clearRect(0, 0, 400, 400); g.drawImage(reel, f % 10 * 400, Math.floor(f / 10) * 400, 400, 400, 0, 0, 400, 400);
+}
+function logo(n, frame) { want[n] = frame; paint(logos[n], Math.round(n ? frame : Math.min(frame, built))); }
+// "Coming soon": builds itself, waits, comes apart, and again, for as long as it's on the screen
+function loop(c) {
+  let on = false, start = 0;
+  const step = (now) => { if (!on) return; const s = (now - start) / 1000 % 6.5; paint(c, still ? LAST : Math.round(clamp(Math.min(s / 2, (6 - s) / 2)) * LAST)); requestAnimationFrame(step); };
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !on) { on = true; start = performance.now(); requestAnimationFrame(step); } else if (!e.isIntersecting) on = false; }).observe(c);
 }
 reel.onload = () => { const start = performance.now(); const step = (now) => { if (!still) built = clamp((now - start) / 2000) * LAST; logo(0, want[0]); logo(1, want[1]); if (built < LAST) requestAnimationFrame(step); }; requestAnimationFrame(step); };
 reel.src = 'media/logo.webp';
@@ -111,7 +111,7 @@ $('insert').onclick = flip;
 addEventListener('keydown', (e) => { if (e.key !== 'Insert') return; const r = $('ingame').getBoundingClientRect(); if (r.top < innerHeight / 2 && r.bottom > innerHeight / 2) flip(); });
 
 // ---- Interfaces, and the newest version's changes ----
-$('faces').append(...INTERFACES.map((f) => { const a = make('a', f.image ? 'face' : 'face soon'); a.href = f.link; a.dataset.reveal = ''; const pic = make('div', 'pic'); if (f.image) { const i = make('img'); i.src = f.image; i.alt = ''; i.loading = 'lazy'; pic.append(i); } else squares(pic).forEach(({ s, turn }) => { s.style.transform = `rotate(${turn}deg)`; }); a.append(pic, make('h3', '', f.name), make('p', '', f.about), make('small', '', f.state)); return a; }));
+$('faces').append(...INTERFACES.map((f) => { const a = make('a', f.image ? 'face' : 'face soon'); a.href = f.link; a.dataset.reveal = ''; const pic = make('div', 'pic'); if (f.image) { const i = make('img'); i.src = f.image; i.alt = ''; i.loading = 'lazy'; pic.append(i); } else { const c = make('canvas'); c.width = c.height = 400; pic.append(c); loop(c); } a.append(pic, make('h3', '', f.name), make('p', '', f.about), make('small', '', f.state)); return a; }));
 fetch('https://raw.githubusercontent.com/dimsumaddiction/SynapseV3-dist/main/app.json').then((r) => r.json()).then(({ version, notes }) => { const lines = String(notes ?? '').split('\n').map((l) => l.replace(/^\s*[-*]\s*/, '').trim()).filter(Boolean); if (!lines.length) return; $('version').textContent = version; $('notes').replaceChildren(...lines.map((l) => make('li', '', l))); }).catch(() => { /* the text in the page stays */ });
 
 // ---- Scrolling ----
