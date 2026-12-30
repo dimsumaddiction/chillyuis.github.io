@@ -111,8 +111,8 @@ function film(p) {
   $('window').style.transform = `translate(${mix(from.x, to.x, t)}px,${mix(from.y, to.y, t)}px) scale(${Math.exp(mix(Math.log(from.s), Math.log(to.s), t))}) translate(${W / 2}px) perspective(1800px) rotateX(${mix(a[3], b[3], t)}deg) translate(${-W / 2}px)`;
   const out = clamp(p / .75);
   spread(big, ease(out), innerWidth * .5, innerHeight * .5);
-  $('squares').style.opacity = 1 - clamp((p - .45) / .4);
-  $('hero').style.opacity = 1 - clamp((p - .08) / .27);
+  $('squares').style.opacity = 1 - clamp((p - .5) / .35);
+  all('#mark img, .hero h1, .hero .buttons, .hero .motion').forEach((e) => { e.style.opacity = 1 - clamp((p - .08) / .27); });   // the squares stay longer
   $('hero').style.transform = `translateY(${-out * 60}px)`;
   $('hero').inert = p > .4;
   all('.step').forEach((e, n) => { const [s, f] = TEXT[n], o = clamp((p - s) / .25) * clamp((f - p) / .25); e.style.opacity = o; e.style.transform = `translateY(${(1 - clamp((p - s) / .25)) * 40 - (1 - clamp((f - p) / .25)) * 40}px)`; e.inert = o < .5; });
