@@ -12,12 +12,23 @@ const INTERFACES = [
   { name: 'Next interface', about: 'Follow along on Discord to see it first.', state: 'Coming soon', link: 'https://discord.gg/ecuZyF854x' },
 ];
 
-// ---- The squares behind the S: x, y, turn, colour, and where each one flies to ----
-const SQUARES = [[75, 40, 25, '#6b3', -.1, -1], [102, 52, 18, '#6b7', .75, -.8], [48, 60, -14, '#c72', -.9, -.75], [40, 108, 4, '#c35', -1, .1], [100, 108, -12, '#428', 1, .15],
-  [70, 128, 38, '#b17', -.25, 1], [96, 128, 10, '#628', .6, .9], [44, 96, 25, '#d32', -.75, .75], [103, 82, 22, '#48a', .95, -.3]];
-const squares = (host) => SQUARES.map(([x, y, turn, color, dx, dy]) => { const s = make('i'); s.style.cssText = `left:${(x - 29) / 8}%;top:${(y - 29) / 1.67}%;background:${color}`; host.append(s); return { s, turn, dx, dy }; });
-const big = squares($('squares')), small = squares($('squares2'));
-const spread = (list, t, x, y) => list.forEach(({ s, turn, dx, dy }, i) => { s.style.transform = `translate(${dx * t * x}px,${dy * t * y}px) rotate(${turn + t * (i % 2 ? 150 : -190)}deg) scale(${1 + t * 1.2})`; });
+// ---- The squares behind the S: x, y, turn, colour ----
+const SQUARES = [[75, 40, 25, '#6b3'], [102, 52, 18, '#6b7'], [48, 60, -14, '#c72'], [40, 108, 4, '#c35'], [100, 108, -12, '#428'],
+  [70, 128, 38, '#b17'], [96, 128, 10, '#628'], [44, 96, 25, '#d32'], [103, 82, 22, '#48a']];
+const squares = (host) => SQUARES.map(([x, y, turn, color]) => { const s = make('i'); s.style.cssText = `left:${(x - 29) / 8}%;top:${(y - 29) / 1.67}%;background:${color}`; host.append(s); return { s, turn }; });
+
+// ---- The logo video as 60 pictures in one file (10 in a row), so scrolling can play it backwards ----
+const LAST = 59, reel = new Image(), logos = [$('logo'), $('logo2')], want = [LAST, 0];
+let built = still ? LAST : 0;   // how far it has put itself together since the page opened
+function logo(n, frame) {
+  want[n] = frame;
+  const c = logos[n], f = Math.round(n ? frame : Math.min(frame, built));
+  if (!reel.complete || !reel.naturalWidth || c.dataset.frame === String(f)) return;
+  c.dataset.frame = f;
+  const g = c.getContext('2d'); g.clearRect(0, 0, 400, 400); g.drawImage(reel, f % 10 * 400, Math.floor(f / 10) * 400, 400, 400, 0, 0, 400, 400);
+}
+reel.onload = () => { const start = performance.now(); const step = (now) => { if (!still) built = clamp((now - start) / 2000) * LAST; logo(0, want[0]); logo(1, want[1]); if (built < LAST) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+reel.src = 'media/logo.webp';
 
 // ---- Real pictures of Synapse, with places to click ----
 const THEMES = ['Kyoto', 'Cool Kid', 'Elysian Fields', 'Freeman', 'Hollywood Dark', 'Hollywood Light', 'Hollywood Novo', 'Neon', 'Seven', 'Unikoi'];
@@ -59,7 +70,7 @@ function shot(name, where) {
   if (phone && where === 'play') [x, y, w, h] = [0, 0, W, H];
   const room = where === 'side' ? (phone ? [16, vh * .4, vw - 32, vh * .54] : [vw * .42, vh * .14, vw * .54, vh * .76])
     : where === 'left' ? (phone ? [16, vh * .4, vw - 32, vh * .54] : [vw * .04, vh * .16, vw * .52, vh * .72])
-    : where === 'low' ? [vw * .08, vh * .6, vw * .84, vh * .9] : phone ? [10, vh * .3, vw - 20, vh * .5] : [vw * .06, vh * .28, vw * .88, vh * .68];
+    : where === 'low' ? [vw * .08, vh * (phone ? .7 : .63), vw * .84, vh * .9] : phone ? [10, vh * .3, vw - 20, vh * .5] : [vw * .06, vh * .28, vw * .88, vh * .68];
   let s = Math.min(room[2] / w, room[3] / h);
   if (where !== 'side' && where !== 'left') s = Math.min(s, 1.25);
   return { s, x: room[0] + (room[2] - w * s) / 2 - x * s, y: room[1] + (where === 'low' ? 0 : (room[3] - h * s) / 2) - y * s };
@@ -71,16 +82,15 @@ function film(p) {
   if (still) {   // no camera: everything is below each other
     const w = W, s = Math.min(1, (document.documentElement.clientWidth - 32) / w);
     Object.assign($('window').style, { width: `${w}px`, transform: `scale(${s})`, marginLeft: `${(document.documentElement.clientWidth - w * s) / 2}px`, marginBottom: `${-(1 - s) * H + 60}px` });
-    spread(big, 0, 0, 0); 
+    logo(0, LAST);
     return;
   }
   let i = PATH.findIndex(([at]) => at > p); if (i < 0) i = PATH.length - 1; i = Math.max(1, i);
   const a = PATH[i - 1], b = PATH[i], t = ease(clamp((p - a[0]) / (b[0] - a[0]))), from = shot(a[1], a[2]), to = shot(b[1], b[2]);
   $('window').style.transform = `translate(${mix(from.x, to.x, t)}px,${mix(from.y, to.y, t)}px) scale(${Math.exp(mix(Math.log(from.s), Math.log(to.s), t))}) translate(${W / 2}px) perspective(1800px) rotateX(${mix(a[3], b[3], t)}deg) translate(${-W / 2}px)`;
   const out = clamp(p / .75);
-  spread(big, ease(out), innerWidth * .5, innerHeight * .5);
-  $('squares').style.opacity = 1 - clamp((p - .5) / .35);
-  all('#mark img, .hero h1, .hero .buttons, .hero .motion').forEach((e) => { e.style.opacity = 1 - clamp((p - .08) / .27); });   // the squares stay longer
+  logo(0, (1 - clamp((p - .04) / .6)) * LAST);
+  all('.hero h1, .hero .buttons, .hero .motion').forEach((e) => { e.style.opacity = 1 - clamp((p - .08) / .27); });
   $('hero').style.transform = `translateY(${-out * 60}px)`;
   $('hero').inert = p > .4;
   all('.step').forEach((e, n) => { const [s, f] = TEXT[n], o = clamp((p - s) / .25) * clamp((f - p) / .25); e.style.opacity = o; e.style.transform = `translateY(${(1 - clamp((p - s) / .25)) * 40 - (1 - clamp((f - p) / .25)) * 40}px)`; e.inert = o < .5; });
@@ -114,7 +124,7 @@ function draw() {
   if (p !== lastP || size !== lastSize) { film(p); lastP = p; lastSize = size; }
   for (const s of scenes) { const r = s.getBoundingClientRect(); s.style.setProperty('--p', still ? 1 : clamp((vh - r.top) / Math.min(vh, r.height)).toFixed(4)); }
   const end = clamp(1 - parseFloat(scenes.at(-1).style.getPropertyValue('--p')));
-  spread(small, ease(end), innerWidth * .45, innerHeight * .4);
+  logo(1, (1 - clamp(end / .7)) * LAST);
   document.querySelector('.nav').classList.toggle('solid', scrollY > 20);
 }
 const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(draw); } };

@@ -29,12 +29,11 @@ kbd { font: 500 .8rem var(--mono); background: #101016; padding: 2px 8px; border
 /* the long scene at the top */
 .stage { height: 735vh; }
 .stage .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.hero { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; flex-direction: column; align-items: center; padding: 15vh 20px 0; text-align: center; }
-.hero h1 { font-size: clamp(2rem, 4.6vw, 3.5rem); margin: 5vh 0 3.5vh; }
+.hero { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; flex-direction: column; align-items: center; padding: 10vh 20px 0; text-align: center; }
+.hero h1 { font-size: clamp(2rem, 4.6vw, 3.5rem); margin: 0 0 3vh; }
 .hero .buttons { justify-content: center; } .hero a { pointer-events: auto; }
-.mark { position: relative; width: min(680px, 84vw); } .mark.small { width: min(380px, 70vw); }
-.mark img { position: relative; display: block; width: 100%; height: auto; }
-.squares { position: absolute; inset: 0; } .squares i, .pic > i { position: absolute; width: 7.25%; aspect-ratio: 1; will-change: transform; }
+.logo { width: min(400px, 36vh, 84vw); height: auto; margin: -3.5vh 0 -2.2vh; }
+.pic > i { position: absolute; width: 7.25%; aspect-ratio: 1; will-change: transform; }
 .window { position: absolute; left: 0; top: 0; width: 1100px; height: 640px; transform-origin: 0 0; will-change: transform; background: #1a1b26; border-radius: 9px; box-shadow: 0 0 0 1px #2c2d3c, 0 40px 110px rgb(0 0 0 / .65); overflow: hidden; }
 .window img, .window video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .window video { opacity: 0; transition: opacity .35s; } .window video.on { opacity: 1; }
 #spots button { position: absolute; border-radius: 6px; } #spots button:hover { background: rgb(255 255 255 / .12); }
