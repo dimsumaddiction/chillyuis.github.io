@@ -76,7 +76,7 @@ kbd { font: 500 .8rem var(--mono); background: #101016; padding: 2px 8px; border
   .moving .step, .moving .step:nth-child(2) { left: 20px; right: 20px; width: auto; } .step { top: 72px; margin: 0; } .step h2 { font-size: 1.9rem; } .step p { font-size: 1rem; margin-top: 10px; }
   .themes { flex-wrap: nowrap; justify-content: start; overflow-x: auto; margin: 14px -20px 0; padding: 4px 20px; } .themes .button { flex: none; }
   .maker form { grid-template-columns: minmax(0, 1fr); }
-  .faces, .news, .ingame { padding-top: 100px; }
+  .faces, .news, .ingame { padding-top: 100px; } #menutabs button { height: 13%; }
 }
 .motion { pointer-events: auto; margin-top: 18px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; font-size: .9rem; } .motion:hover { color: var(--text); }
 .still .stage, .still .stage .pin { height: auto; position: relative; } .still .hero, .still .window, .still .playhead, .still .step { position: relative; inset: auto; } .still .hero { padding-bottom: 12vh; }
