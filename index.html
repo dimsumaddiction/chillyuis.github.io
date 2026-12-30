@@ -32,35 +32,13 @@
       <div class="step"><h2>Add a script with one link.</h2><p>Click a bookmark link and Synapse asks if you want to keep it. <a href="bookmarks.html">Make a link of your own</a></p></div>
       <div class="step"><h2>Ask about the code you're in.</h2><p>SynapseAI reads your open script. Use your own key from OpenAI, Claude, Gemini and more.</p></div>
     </div>
-    <div class="playhead" id="playhead"><h2>Your turn. Click anything.</h2></div>
-    <div class="window" id="window" inert>
-      <div class="titlebar"><img src="images/synapse.png" alt="Synapse" width="800" height="167" /><div class="titleicons"><button data-toggle="console" title="Console"><svg><use href="images/icons.svg#console"/></svg></button><button data-toggle="theme" title="Next theme"><svg><use href="images/icons.svg#brush"/></svg></button></div><div class="wincontrols" aria-hidden="true"><i class="min"></i><i class="max"></i><svg><use href="images/icons.svg#close"/></svg></div></div>
-      <aside class="ai" id="ai">
-        <div class="chat" id="chat" aria-live="polite"></div>
-        <div class="pickbox"><button id="providerButton" aria-expanded="false"><span id="provider">OpenAI</span><svg><use href="images/icons.svg#down"/></svg></button><div class="picklist" id="providers" hidden></div></div>
-        <form id="ask"><input id="askText" placeholder="Send message..." aria-label="Message for SynapseAI" autocomplete="off" /></form>
-      </aside>
-      <div class="editor">
-        <div class="tabs" id="tabs"></div>
-        <div class="code"><pre class="gutter" id="gutter" aria-hidden="true"></pre><div class="codebox"><pre id="paint" aria-hidden="true"></pre><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Script"></textarea></div></div>
-        <div class="console" id="console" hidden></div>
-        <div class="bottombar"><span class="linked"><svg><use href="images/icons.svg#plug"/></svg></span><span class="grow"></span><button data-do="execute"><svg><use href="images/icons.svg#play"/></svg>Execute</button><button data-do="clear"><svg><use href="images/icons.svg#eraser"/></svg>Clear</button><button data-do="save"><svg><use href="images/icons.svg#save"/></svg>Save</button></div>
-      </div>
-      <aside class="side">
-        <label class="find"><svg><use href="images/icons.svg#search"/></svg><input id="find" aria-label="Search files" autocomplete="off" /></label>
-        <div class="tree" id="tree"></div>
-      </aside>
-      <div class="ask-dialog" id="askDialog" hidden><h3>Add bookmark</h3><p>Do you want to add <b id="askName"></b> to your bookmarks?</p><div><button data-answer="yes">Yes</button><button data-answer="no">No</button></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="ingame" id="ingame" data-scene>
-  <div class="pin">
-    <div class="copy"><h2>Press Insert. It's in your game.</h2><p>Run scripts, look through the Explorer and read the console without leaving Roblox. Synapse finds the executor on your PC and connects by itself. You need your own executor.</p><button class="button" id="insert"><kbd>Insert</kbd> Show or hide the menu</button></div>
-    <div class="game">
-      <div class="sky" aria-hidden="true"></div>
-      <div class="imgui" id="imgui"><div class="imtabs" id="imtabs" role="tablist"></div><div class="imbody" id="imbody"></div></div>
+    <div class="playhead" id="playhead"><h2>Make it yours.</h2><p class="quiet">Pick a theme, or click around in the window.</p><div class="themes" id="themes" role="group" aria-label="Themes"></div></div>
+    <div class="window" id="window">
+      <img id="screen" src="media/window.webp" alt="The Synapse window with a script open" width="1980" height="1152" />
+      <video data-clip="editor" src="media/editor.mp4" muted playsinline loop preload="metadata" aria-label="Typing a script in Synapse"></video>
+      <video data-clip="bookmark" src="media/bookmark.mp4" muted playsinline loop preload="metadata" aria-label="Adding a bookmark from a link"></video>
+      <video data-clip="ai" src="media/ai.mp4" muted playsinline loop preload="metadata" aria-label="Asking SynapseAI about a script"></video>
+      <div id="spots"></div>
     </div>
   </div>
 </section>
