@@ -62,6 +62,7 @@ function play(name) {
 // ---- The camera ----
 const W = 1100, H = 640;
 //        look at x, y, w, h of the window
+const heroEnd = () => { const e = [...$('hero').children].filter((c) => c.offsetHeight).at(-1); return e.offsetTop + e.offsetHeight; };   // on phones the picture starts below the last button
 const SHOTS = { full: [0, 0, W, H], editor: phone => phone ? [300, 0, 600, 420] : [0, 0, 830, 560], marks: [330, 30, 770, 400], ai: [0, 0, 440, 640] };
 const small_ = () => innerWidth < 860;
 function shot(name, where) {
@@ -70,7 +71,7 @@ function shot(name, where) {
   if (phone && where === 'play') [x, y, w, h] = [0, 0, W, H];
   const room = where === 'side' ? (phone ? [16, vh * .4, vw - 32, vh * .54] : [vw * .42, vh * .14, vw * .54, vh * .76])
     : where === 'left' ? (phone ? [16, vh * .4, vw - 32, vh * .54] : [vw * .04, vh * .16, vw * .52, vh * .72])
-    : where === 'low' ? [vw * .08, vh * (phone ? .7 : .63), vw * .84, vh * .9] : phone ? [10, vh * .3, vw - 20, vh * .5] : [vw * .06, vh * .28, vw * .88, vh * .68];
+    : where === 'low' ? [vw * .08, phone ? Math.max(vh * .7, heroEnd() + 24) : vh * .63, vw * .84, vh * .9] : phone ? [10, vh * .3, vw - 20, vh * .5] : [vw * .06, vh * .28, vw * .88, vh * .68];
   let s = Math.min(room[2] / w, room[3] / h);
   if (where !== 'side' && where !== 'left') s = Math.min(s, 1.25);
   return { s, x: room[0] + (room[2] - w * s) / 2 - x * s, y: room[1] + (where === 'low' ? 0 : (room[3] - h * s) / 2) - y * s };
@@ -131,6 +132,7 @@ const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(draw);
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
 all('[data-play]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); still ? $('playhead').scrollIntoView() : scrollTo({ top: $('stage').offsetTop + innerHeight * 6.2, behavior: 'smooth' }); }));
 draw();
+document.fonts.ready.then(() => { lastP = -1; ask(); });   // the text has its real height now
 
 // Only for people whose Windows has animations turned off
 if (calm) {
